@@ -1,0 +1,43 @@
+# --- Confidential data: never commit -----------------------------------
+data/raw/*
+!data/raw/README.md
+data/processed/
+*.xlsx
+*.xls
+*.pbix
+*.pbit
+*.pkl
+reports/*_real*.png
+
+# --- Generated artefacts (rebuilt by `clientperf all`) --------------------
+models/
+*.joblib
+*.sqlite
+
+# --- Python -------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- Environment / secrets ------------------------------------------------
+.env
+.env.local
+.env.*.local
+# Symfony defaults (no secret: real values go to web/.env.local)
+!web/.env
+
+# --- IDE / OS ------------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+{% set route = app.request.attributes.get('_route') %}
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <div class="text-center sidebar-brand-wrapper d-flex align-items-center">
+        <a class="sidebar-brand brand-text pl-4" href="{{ path('app_dashboard') }}">Client Performance BI</a>
+    </div>
+    <ul class="nav">
+        <li class="nav-item {{ route == 'app_dashboard' ? 'active' }}">
+            <a class="nav-link" href="{{ path('app_dashboard') }}">
+                <i class="mdi mdi-chart-bar menu-icon"></i>
+                <span class="menu-title">Tableau de bord</span>
+            </a>
+        </li>
+        <li class="nav-item {{ route in ['app_prediction', 'app_predict'] ? 'active' }}">
+            <a class="nav-link" href="{{ path('app_prediction') }}">
+                <i class="mdi mdi-chart-line menu-icon"></i>
+                <span class="menu-title">Prédiction</span>
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ path('app_logout') }}">
+                <i class="mdi mdi-logout menu-icon"></i>
+                <span class="menu-title">Déconnexion</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+<nav class="navbar col-lg-12 col-12 p-lg-0 fixed-top d-flex flex-row">
+    <div class="navbar-menu-wrapper d-flex align-items-stretch justify-content-between">
+        <ul class="navbar-nav navbar-nav-right ml-lg-auto">
+            <li class="nav-item nav-profile border-0">
+                <span class="nav-link">
+                    <img class="nav-profile-img mr-2" alt="" src="{{ asset('assets/admin/images/icon_admin.png') }}">
+                    <span class="profile-name">{{ app.user ? app.user.username : '' }}</span>
+                </span>
+            </li>
+        </ul>
+        <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+            <span class="mdi mdi-menu"></span>
+        </button>
+    </div>
+</nav>

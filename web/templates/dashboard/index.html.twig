@@ -1,0 +1,16 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}Tableau de bord - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h3 class="page-title">Tableau de bord financier</h3>
+    </div>
+    {% if powerbi_url %}
+        <iframe class="powerbi-frame" title="Tableau de bord Power BI" src="{{ powerbi_url }}" allowfullscreen="true" loading="lazy"></iframe>
+    {% else %}
+        <div class="alert alert-info">
+            Aucun rapport Power BI configuré. Renseignez la variable d'environnement <code>POWERBI_EMBED_URL</code>.
+        </div>
+    {% endif %}
+{% endblock %}

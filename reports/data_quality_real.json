@@ -1,0 +1,27 @@
+{
+  "n_rows": 116,
+  "n_by_segment": {
+    "EXPORT": 58,
+    "LOCAL": 58
+  },
+  "duplicates_removed": 0,
+  "flags": {
+    "dq_derived_amount": 0,
+    "dq_balance_mismatch": 2,
+    "dq_overpaid": 5,
+    "dq_negative_amount": 0,
+    "dq_missing_amount": 0,
+    "dq_date_out_of_period": 1,
+    "dq_missing_date": 0,
+    "dq_fx_mismatch": 1,
+    "dq_vat_mismatch": 2
+  },
+  "missing_values": {
+    "invoice_amount_tnd_source": 58,
+    "fx_loss": 58,
+    "amount_excl_tax": 58,
+    "vat_amount": 58
+  },
+  "errors": [],
+  "is_valid": true
+}

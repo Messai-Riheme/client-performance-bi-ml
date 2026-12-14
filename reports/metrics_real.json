@@ -1,0 +1,245 @@
+{
+  "data_source": "real",
+  "dataset": {
+    "n_rows": 58,
+    "n_positive": 10,
+    "positive_rate": 0.1724
+  },
+  "protocol": {
+    "cv": "RepeatedStratifiedKFold",
+    "n_splits": 5,
+    "n_repeats": 10,
+    "label_thresholds": "fitted on the training fold only"
+  },
+  "cv_summary": [
+    {
+      "model": "business_rule",
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 1.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 1.0,
+      "roc_auc_std": 0.0
+    },
+    {
+      "model": "hist_gb_monotonic",
+      "accuracy_mean": 0.9828,
+      "accuracy_std": 0.0141,
+      "balanced_accuracy_mean": 0.9852,
+      "balanced_accuracy_std": 0.0166,
+      "precision_mean": 0.9162,
+      "precision_std": 0.0797,
+      "recall_mean": 0.9889,
+      "recall_std": 0.0351,
+      "f1_mean": 0.9488,
+      "f1_std": 0.0408,
+      "roc_auc_mean": 0.995,
+      "roc_auc_std": 0.009
+    },
+    {
+      "model": "decision_tree_depth2",
+      "accuracy_mean": 0.9828,
+      "accuracy_std": 0.0163,
+      "balanced_accuracy_mean": 0.9583,
+      "balanced_accuracy_std": 0.0391,
+      "precision_mean": 0.9687,
+      "precision_std": 0.0507,
+      "recall_mean": 0.9229,
+      "recall_std": 0.0751,
+      "f1_mean": 0.9436,
+      "f1_std": 0.0524,
+      "roc_auc_mean": 0.9583,
+      "roc_auc_std": 0.0391
+    },
+    {
+      "model": "gradient_boosting_legacy",
+      "accuracy_mean": 0.9638,
+      "accuracy_std": 0.0236,
+      "balanced_accuracy_mean": 0.9299,
+      "balanced_accuracy_std": 0.0497,
+      "precision_mean": 0.8944,
+      "precision_std": 0.0835,
+      "recall_mean": 0.8804,
+      "recall_std": 0.0934,
+      "f1_mean": 0.8846,
+      "f1_std": 0.0714,
+      "roc_auc_mean": 0.95,
+      "roc_auc_std": 0.0534
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy_mean": 0.8328,
+      "accuracy_std": 0.0305,
+      "balanced_accuracy_mean": 0.9007,
+      "balanced_accuracy_std": 0.0173,
+      "precision_mean": 0.4899,
+      "precision_std": 0.0656,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.6553,
+      "f1_std": 0.0576,
+      "roc_auc_mean": 0.9944,
+      "roc_auc_std": 0.0056
+    },
+    {
+      "model": "majority_baseline",
+      "accuracy_mean": 0.8414,
+      "accuracy_std": 0.0158,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 0.0,
+      "precision_std": 0.0,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0
+    },
+    {
+      "model": "svm_sigmoid_legacy",
+      "accuracy_mean": 0.8414,
+      "accuracy_std": 0.0158,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 0.0,
+      "precision_std": 0.0,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.9457,
+      "roc_auc_std": 0.02
+    }
+  ],
+  "selected_model": "decision_tree_depth2",
+  "selection_rule": "highest mean F1 among deployable models; ties (<=0.01) -> simplest model",
+  "grid_checks": {
+    "logistic_regression": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.3536111111111111
+    },
+    "decision_tree_depth2": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.0
+    },
+    "gradient_boosting_legacy": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.24694444444444444
+    },
+    "svm_sigmoid_legacy": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.41
+    },
+    "hist_gb_monotonic": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.01
+    }
+  },
+  "legacy_protocol_reproduction": {
+    "gradient_boosting_legacy": {
+      "n_test": 12,
+      "n_test_positive": 3,
+      "accuracy": 0.9166666666666666
+    },
+    "svm_sigmoid_legacy": {
+      "n_test": 12,
+      "n_test_positive": 3,
+      "accuracy": 0.75
+    }
+  },
+  "final_rule": {
+    "quantile": 0.75
+  },
+  "recovery_risk_study": {
+    "n_rows": 115,
+    "positive_rate": 0.5304,
+    "cv": {
+      "majority_baseline": {
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.693,
+          "std": 0.0146
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "logistic_regression": {
+        "roc_auc": {
+          "mean": 0.4876,
+          "std": 0.0848
+        },
+        "f1": {
+          "mean": 0.5145,
+          "std": 0.0788
+        },
+        "balanced_accuracy": {
+          "mean": 0.4994,
+          "std": 0.0643
+        }
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": {
+          "mean": 0.4324,
+          "std": 0.0996
+        },
+        "f1": {
+          "mean": 0.4618,
+          "std": 0.1386
+        },
+        "balanced_accuracy": {
+          "mean": 0.4556,
+          "std": 0.1039
+        }
+      }
+    },
+    "temporal": {
+      "majority_baseline": {
+        "accuracy": 0.3333,
+        "balanced_accuracy": 0.5,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "roc_auc": 0.5
+      },
+      "logistic_regression": {
+        "accuracy": 0.5263,
+        "balanced_accuracy": 0.5132,
+        "precision": 0.3462,
+        "recall": 0.4737,
+        "f1": 0.4,
+        "roc_auc": 0.4612
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.4211,
+        "balanced_accuracy": 0.4079,
+        "precision": 0.25,
+        "recall": 0.3684,
+        "f1": 0.2979,
+        "roc_auc": 0.3809
+      }
+    },
+    "temporal_split": {
+      "train": "2022",
+      "test": "2023",
+      "n_train": 58,
+      "n_test": 57
+    }
+  }
+}

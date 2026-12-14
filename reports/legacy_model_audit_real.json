@@ -1,0 +1,28 @@
+{
+  "model_class": "GradientBoostingClassifier",
+  "n_rows": 58,
+  "agreement_with_rule_on_data": 0.9655,
+  "probes": {
+    "CA=120000, Rec=95000": {
+      "model": 0,
+      "rule": 1
+    },
+    "CA=80000, Rec=17000": {
+      "model": 0,
+      "rule": 1
+    },
+    "CA=200000, Rec=20000": {
+      "model": 0,
+      "rule": 1
+    },
+    "CA=50000, Rec=50000": {
+      "model": 1,
+      "rule": 0
+    }
+  },
+  "grid_check": {
+    "grid_points": 3600,
+    "monotonicity_violations": 45,
+    "rule_disagreement_rate": 0.5022222222222222
+  }
+}

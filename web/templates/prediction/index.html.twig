@@ -1,0 +1,44 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}Prédiction - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h3 class="page-title">Prédiction de la performance client</h3>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-8 grid-margin stretch-card">
+            <div class="card result-card">
+                <div class="card-body">
+                    <p class="card-description">
+                        Un client est jugé <strong>performant</strong> lorsque son chiffre d'affaires (TND) et son montant recouvré (€)
+                        se situent tous deux dans le quartile supérieur des données de référence.
+                    </p>
+                    {% if errors.api is defined %}
+                        <div class="alert alert-danger" role="alert">{{ errors.api }}</div>
+                    {% endif %}
+                    <form action="{{ path('app_predict') }}" method="post" novalidate>
+                        <input type="hidden" name="_token" value="{{ csrf_token('predict') }}">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label for="CA_TND">Chiffre d'affaires (TND)</label>
+                                <input type="text" inputmode="decimal" class="form-control {{ errors.CA_TND is defined ? 'is-invalid' }}"
+                                       name="CA_TND" id="CA_TND" value="{{ values.CA_TND ?? '' }}" placeholder="ex. 85000" required>
+                                {% if errors.CA_TND is defined %}<div class="invalid-feedback">{{ errors.CA_TND }}</div>{% endif %}
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label for="Recouvrement_EUR">Montant recouvré (€)</label>
+                                <input type="text" inputmode="decimal" class="form-control {{ errors.Recouvrement_EUR is defined ? 'is-invalid' }}"
+                                       name="Recouvrement_EUR" id="Recouvrement_EUR" value="{{ values.Recouvrement_EUR ?? '' }}" placeholder="ex. 20000" required>
+                                {% if errors.Recouvrement_EUR is defined %}<div class="invalid-feedback">{{ errors.Recouvrement_EUR }}</div>{% endif %}
+                            </div>
+                        </div>
+                        <button class="btn btn-gradient-primary btn-lg" type="submit">
+                            <i class="mdi mdi-check-circle-outline"></i> Prédire
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

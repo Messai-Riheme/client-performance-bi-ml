@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <img src="{{ asset('assets/login/images/undraw_remotely_2j6y.svg') }}" alt="" class="img-fluid">
+            </div>
+            <div class="col-md-6 contents">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="mb-4">
+                            <h3>Connexion</h3>
+                            <p class="mb-4">Client Performance BI - tableau de bord et prédiction.</p>
+                        </div>
+                        {% for message in app.flashes('success') %}
+                            <div class="alert alert-success">{{ message }}</div>
+                        {% endfor %}
+                        {% if error %}
+                            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        {% endif %}
+                        <form method="post">
+                            <div class="form-group first">
+                                <label for="inputEmail">Email</label>
+                                <input type="email" name="email" class="form-control" value="{{ last_username }}" id="inputEmail" autocomplete="email" required autofocus>
+                            </div>
+                            <div class="form-group last mb-4">
+                                <label for="inputPassword">Mot de passe</label>
+                                <input type="password" class="form-control" name="password" id="inputPassword" autocomplete="current-password" required>
+                            </div>
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                            <input type="submit" value="Se connecter" class="btn btn-block btn-primary">
+                        </form>
+                        <p class="mt-3"><a href="{{ path('app_register') }}">Créer un compte</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

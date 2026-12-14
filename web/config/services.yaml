@@ -1,0 +1,23 @@
+# Services of the web application.
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    app.powerbi_embed_url: '%env(default::POWERBI_EMBED_URL)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $powerBiEmbedUrl: '%app.powerbi_embed_url%'
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    App\Service\PredictionApiClient:
+        arguments:
+            $baseUrl: '%env(PREDICTION_API_URL)%'
+            $timeout: '%env(float:PREDICTION_API_TIMEOUT)%'

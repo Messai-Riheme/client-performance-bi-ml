@@ -1,0 +1,247 @@
+{
+  "data_source": "synthetic",
+  "dataset": {
+    "n_rows": 120,
+    "n_positive": 25,
+    "positive_rate": 0.2083
+  },
+  "protocol": {
+    "cv": "RepeatedStratifiedKFold",
+    "n_splits": 5,
+    "n_repeats": 10,
+    "label_thresholds": "fitted on the training fold only"
+  },
+  "cv_summary": [
+    {
+      "model": "business_rule",
+      "accuracy_mean": 1.0,
+      "accuracy_std": 0.0,
+      "balanced_accuracy_mean": 1.0,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 1.0,
+      "precision_std": 0.0,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 1.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 1.0,
+      "roc_auc_std": 0.0
+    },
+    {
+      "model": "hist_gb_monotonic",
+      "accuracy_mean": 0.9958,
+      "accuracy_std": 0.0044,
+      "balanced_accuracy_mean": 0.9932,
+      "balanced_accuracy_std": 0.0088,
+      "precision_mean": 0.9926,
+      "precision_std": 0.0156,
+      "recall_mean": 0.9885,
+      "recall_std": 0.0186,
+      "f1_mean": 0.9903,
+      "f1_std": 0.0102,
+      "roc_auc_mean": 0.9944,
+      "roc_auc_std": 0.0082
+    },
+    {
+      "model": "decision_tree_depth2",
+      "accuracy_mean": 0.9942,
+      "accuracy_std": 0.0056,
+      "balanced_accuracy_mean": 0.9921,
+      "balanced_accuracy_std": 0.0094,
+      "precision_mean": 0.985,
+      "precision_std": 0.0193,
+      "recall_mean": 0.9885,
+      "recall_std": 0.0186,
+      "f1_mean": 0.9866,
+      "f1_std": 0.013,
+      "roc_auc_mean": 0.9921,
+      "roc_auc_std": 0.0094
+    },
+    {
+      "model": "gradient_boosting_legacy",
+      "accuracy_mean": 0.9942,
+      "accuracy_std": 0.0056,
+      "balanced_accuracy_mean": 0.9921,
+      "balanced_accuracy_std": 0.0094,
+      "precision_mean": 0.985,
+      "precision_std": 0.0193,
+      "recall_mean": 0.9885,
+      "recall_std": 0.0186,
+      "f1_mean": 0.9866,
+      "f1_std": 0.013,
+      "roc_auc_mean": 0.9899,
+      "roc_auc_std": 0.0114
+    },
+    {
+      "model": "logistic_regression",
+      "accuracy_mean": 0.9542,
+      "accuracy_std": 0.0059,
+      "balanced_accuracy_mean": 0.9709,
+      "balanced_accuracy_std": 0.0037,
+      "precision_mean": 0.8234,
+      "precision_std": 0.021,
+      "recall_mean": 1.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.903,
+      "f1_std": 0.0125,
+      "roc_auc_mean": 0.9951,
+      "roc_auc_std": 0.0008
+    },
+    {
+      "model": "majority_baseline",
+      "accuracy_mean": 0.7867,
+      "accuracy_std": 0.0043,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 0.0,
+      "precision_std": 0.0,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.5,
+      "roc_auc_std": 0.0
+    },
+    {
+      "model": "svm_sigmoid_legacy",
+      "accuracy_mean": 0.7867,
+      "accuracy_std": 0.0043,
+      "balanced_accuracy_mean": 0.5,
+      "balanced_accuracy_std": 0.0,
+      "precision_mean": 0.0,
+      "precision_std": 0.0,
+      "recall_mean": 0.0,
+      "recall_std": 0.0,
+      "f1_mean": 0.0,
+      "f1_std": 0.0,
+      "roc_auc_mean": 0.9186,
+      "roc_auc_std": 0.0083
+    }
+  ],
+  "selected_model": "decision_tree_depth2",
+  "selection_rule": "highest mean F1 among deployable models; ties (<=0.01) -> simplest model",
+  "grid_checks": {
+    "logistic_regression": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.2336111111111111
+    },
+    "decision_tree_depth2": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.1111111111111111
+    },
+    "gradient_boosting_legacy": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.1111111111111111
+    },
+    "svm_sigmoid_legacy": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.7222222222222222
+    },
+    "hist_gb_monotonic": {
+      "grid_points": 3600,
+      "monotonicity_violations": 0,
+      "rule_disagreement_rate": 0.1111111111111111
+    }
+  },
+  "legacy_protocol_reproduction": {
+    "gradient_boosting_legacy": {
+      "n_test": 24,
+      "n_test_positive": 5,
+      "accuracy": 1.0
+    },
+    "svm_sigmoid_legacy": {
+      "n_test": 24,
+      "n_test_positive": 5,
+      "accuracy": 0.7916666666666666
+    }
+  },
+  "final_rule": {
+    "quantile": 0.75,
+    "ca_threshold": 52852.14233325,
+    "recouvrement_threshold": 14984.4175
+  },
+  "recovery_risk_study": {
+    "n_rows": 240,
+    "positive_rate": 0.2458,
+    "cv": {
+      "majority_baseline": {
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "logistic_regression": {
+        "roc_auc": {
+          "mean": 0.6757,
+          "std": 0.085
+        },
+        "f1": {
+          "mean": 0.4372,
+          "std": 0.0872
+        },
+        "balanced_accuracy": {
+          "mean": 0.617,
+          "std": 0.072
+        }
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": {
+          "mean": 0.614,
+          "std": 0.0881
+        },
+        "f1": {
+          "mean": 0.3598,
+          "std": 0.0989
+        },
+        "balanced_accuracy": {
+          "mean": 0.5546,
+          "std": 0.0789
+        }
+      }
+    },
+    "temporal": {
+      "majority_baseline": {
+        "accuracy": 0.7083,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5
+      },
+      "logistic_regression": {
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.5664,
+        "precision": 0.3617,
+        "recall": 0.4857,
+        "f1": 0.4146,
+        "roc_auc": 0.6434
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.558,
+        "precision": 0.3556,
+        "recall": 0.4571,
+        "f1": 0.4,
+        "roc_auc": 0.561
+      }
+    },
+    "temporal_split": {
+      "train": "2022",
+      "test": "2023",
+      "n_train": 120,
+      "n_test": 120
+    }
+  }
+}

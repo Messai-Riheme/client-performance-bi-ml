@@ -1,0 +1,47 @@
+{% extends 'baseAdmin.html.twig' %}
+
+{% block title %}Résultat - {{ parent() }}{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h3 class="page-title">Résultat de la prédiction</h3>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-8 grid-margin stretch-card">
+            <div class="card result-card">
+                <div class="card-body text-center">
+                    {% if result.prediction == 1 %}
+                        <div class="alert alert-success" role="status">
+                            <h4 class="mb-2"><i class="mdi mdi-trophy"></i> Client performant</h4>
+                            <p class="mb-0">Chiffre d'affaires et recouvrement dans le quartile supérieur.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning" role="status">
+                            <h4 class="mb-2"><i class="mdi mdi-alert-circle-outline"></i> Client non performant</h4>
+                            <p class="mb-0">Au moins un des deux indicateurs est sous le seuil de référence.</p>
+                        </div>
+                    {% endif %}
+                    {% if result.rule_prediction is defined and result.rule_prediction != result.prediction %}
+                        <p class="text-muted small mb-0">
+                            Cas limite : la règle métier appliquée strictement aux seuils donne
+                            « {{ result.rule_prediction == 1 ? 'performant' : 'non performant' }} ».
+                            Le modèle a appris un seuil légèrement différent entre deux observations d'entraînement.
+                        </p>
+                    {% endif %}
+                    <table class="table table-sm mt-4 text-left">
+                        <tbody>
+                        <tr><th>Chiffre d'affaires saisi</th><td>{{ inputs.CA_TND|number_format(2, ',', ' ') }} TND</td></tr>
+                        <tr><th>Recouvrement saisi</th><td>{{ inputs.Recouvrement_EUR|number_format(2, ',', ' ') }} €</td></tr>
+                        <tr><th>Seuil CA (75<sup>e</sup> percentile)</th><td>{{ result.thresholds.CA_TND|number_format(2, ',', ' ') }} TND</td></tr>
+                        <tr><th>Seuil recouvrement (75<sup>e</sup> percentile)</th><td>{{ result.thresholds['Recouvrement_€']|number_format(2, ',', ' ') }} €</td></tr>
+                        {% if result.probability is not null %}
+                            <tr><th>Probabilité estimée</th><td>{{ (result.probability * 100)|number_format(1, ',', ' ') }} %</td></tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                    <a href="{{ path('app_prediction') }}" class="btn btn-gradient-primary"><i class="mdi mdi-arrow-left"></i> Nouvelle prédiction</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

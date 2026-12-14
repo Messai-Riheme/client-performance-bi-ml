@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription - {{ parent() }}{% endblock %}
+
+{% block body %}
+<div class="content">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 contents">
+                <h3 class="mb-4">Créer un compte</h3>
+                {{ form_errors(registrationForm) }}
+                {{ form_start(registrationForm) }}
+                    {{ form_row(registrationForm.username, {attr: {class: 'form-control'}}) }}
+                    {{ form_row(registrationForm.email, {attr: {class: 'form-control'}}) }}
+                    {{ form_row(registrationForm.plainPassword, {attr: {class: 'form-control'}}) }}
+                    {{ form_row(registrationForm.agreeTerms) }}
+                    <button type="submit" class="btn btn-block btn-primary mt-3">S'inscrire</button>
+                {{ form_end(registrationForm) }}
+                <p class="mt-3"><a href="{{ path('app_login') }}">J'ai déjà un compte</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{
+  "overall": {
+    "revenue_tnd": 10339868.84,
+    "recovered_tnd": 9049258.48,
+    "outstanding_tnd": 1290610.36,
+    "recovery_rate": 0.8752,
+    "n_invoices": 240,
+    "average_invoice_tnd": 43082.79
+  },
+  "by_segment": {
+    "EXPORT": {
+      "revenue_tnd": 5350407.16,
+      "recovered_tnd": 4725123.26,
+      "outstanding_tnd": 625283.9,
+      "recovery_rate": 0.8831,
+      "n_invoices": 120,
+      "average_invoice_tnd": 44586.73
+    },
+    "LOCAL": {
+      "revenue_tnd": 4989461.68,
+      "recovered_tnd": 4324135.22,
+      "outstanding_tnd": 665326.46,
+      "recovery_rate": 0.8667,
+      "n_invoices": 120,
+      "average_invoice_tnd": 41578.85
+    }
+  },
+  "yearly_revenue_tnd": {
+    "2022": {
+      "EXPORT": 2324537.998,
+      "LOCAL": 2263793.37,
+      "TOTAL": 4588331.368,
+      "EXPORT_growth": null,
+      "LOCAL_growth": null,
+      "TOTAL_growth": null
+    },
+    "2023": {
+      "EXPORT": 3025869.1599,
+      "LOCAL": 2725668.31,
+      "TOTAL": 5751537.4699,
+      "EXPORT_growth": 0.3017,
+      "LOCAL_growth": 0.204,
+      "TOTAL_growth": 0.2535
+    }
+  },
+  "top_clients": [
+    {
+      "client_name": "SOLARIS IMMOBILIER",
+      "segment": "LOCAL",
+      "revenue_tnd": 1759111.74,
+      "recovery_rate": 0.8545
+    },
+    {
+      "client_name": "ATLAS CONSTRUCTION",
+      "segment": "EXPORT",
+      "revenue_tnd": 1393530.328,
+      "recovery_rate": 0.7868
+    },
+    {
+      "client_name": "ALPHA BATIMENT",
+      "segment": "EXPORT",
+      "revenue_tnd": 1245001.7247,
+      "recovery_rate": 0.9939
+    },
+    {
+      "client_name": "SFAX INDUSTRIE",
+      "segment": "LOCAL",
+      "revenue_tnd": 1173734.63,
+      "recovery_rate": 0.972
+    },
+    {
+      "client_name": "ORION TRAVAUX",
+      "segment": "EXPORT",
+      "revenue_tnd": 1063762.898,
+      "recovery_rate": 0.8057
+    }
+  ]
+}
